@@ -1,0 +1,35 @@
+@startuml
+rectangle "Passenger\nConsent & Booking" as P
+rectangle "Booking App" as A
+rectangle "Driver Verification" as D
+rectangle "Encrypted Database\n(Personal Data)" as DB
+rectangle "Escrow Smart Contract" as SC
+rectangle "Journey Completion" as J
+rectangle "Confirm / Dispute" as C
+rectangle "Payment to Driver" as PAY
+rectangle "Refund to Passenger" as REF
+
+P --> A
+A --> D
+D --> SC
+SC --> J
+J --> C
+
+C --> PAY
+C --> REF
+
+A --> DB : Personal Data
+DB --> SC : Salted Hash
+
+note right of DB
+Privacy
+GDPR Compliance
+Data Protection
+end note
+
+note bottom of SC
+Transparency
+Integrity
+Security
+end note
+@enduml
